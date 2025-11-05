@@ -73,6 +73,8 @@ const start = async () => {
         // Thoát ứng dụng nếu DB không kết nối được
         process.exit(1); 
     }
+
+    
 };
 
 start(); // Bắt đầu quá trình khởi động
