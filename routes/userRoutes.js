@@ -1,3 +1,4 @@
+
 const express = require('express');
 const router = express.Router(); 
 const User = require('../models/User'); // Import Model User (Đảm bảo đường dẫn này là chính xác)

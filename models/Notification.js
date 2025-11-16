@@ -1,3 +1,4 @@
+
 const mongoose = require('mongoose');
 const notificationSchema = new mongoose. Schema({
 // Tham chiếu: Liên kết đến User nhận thông báo

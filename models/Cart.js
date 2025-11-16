@@ -1,3 +1,4 @@
+
 const mongoose = require('mongoose');
 // Ghi chú: Đây là Schema cho TỪNG MẶT HÀNG trong giỏ hàng (Embedded Schema)
 const cartItemSchema = new mongoose. Schema ({

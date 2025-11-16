@@ -1,4 +1,6 @@
+
 const mongoose = require('mongoose');
+const bcrypt = require('bcryptjs');
 const userSchema = new mongoose. Schema ({
     username:
     {
@@ -19,12 +21,18 @@ const userSchema = new mongoose. Schema ({
         match: [/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/, 'Please enter a valid email address']
         // Kiểm tra định dạng email
     },
-    passwordHash:
-    {
+    // passwordHash:
+    // {
+    //     type: String,
+    //     required: true,
+    //     required: [true, 'PasswordHash is required'] // Sẽ sửa thành 'password' ở Tuần 7
+    // }, // Nền tảng Bảo mật
+    password:{
         type: String,
-        required: true,
-        required: [true, 'PasswordHash is required'] // Sẽ sửa thành 'password' ở Tuần 7
-    }, // Nền tảng Bảo mật
+        require: [true,'Password is required'],
+        minlength: [6, 'Password must be at least 6 characters long'],
+        select: false
+    },
     profile:
     {
         fullName:
@@ -68,5 +76,19 @@ const userSchema = new mongoose. Schema ({
         ref: 'Wishlist'
     },
 }, {timestamps: true});
+
+userSchema.pre('save', async function(next){
+    if (!this.isModified('password')){
+        return next ();
+    }
+
+    try {
+        const salt = await bcrypt.genSalt(10);
+        this.password = await bcrypt.hash(this.password, salt);
+        next();
+    } catch(error) {
+        next(error); // chuyen loi cho Mongoose
+    }
+});
 
 module.exports = mongoose.model('User',userSchema);
