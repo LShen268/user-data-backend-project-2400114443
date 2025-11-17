@@ -5,24 +5,7 @@ const User = require('../models/User'); // Import Model User (Đảm bảo đư�
 
 // // 1. ENDPOINT: TẠO NGƯỜI DÙNG (CREATE)
 // // Phương thức: POST | Đường dẫn cuối cùng: /
-router.post('/', async (req, res) => {
-    try {
-        // Ghi chú: Tạo một User mới dựa trên Schema đã định nghĩa
-        const newUser = await User.create(req.body);
-
-        // Trả về 201 Created và dữ liệu user vừa tạo
-        res.status(201).json({
-            message: "Tạo User thành công!",
-            data: newUser
-        });
-    } catch (err) {
-        // Xử lý lỗi validation hoặc lỗi trùng lặp
-        res.status(400).json({
-            message: "Tạo User thất bại",
-            error: err.message
-        });
-    }
-});
+// Chuyển qua cho authroutes. 
 
 // // 2. ENDPOINT: LẤY DANH SÁCH NGƯỜI DÙNG (READ ALL)
 // // Phương thức: GET | Đường dẫn cuối cùng: /
