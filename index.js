@@ -4,7 +4,7 @@ const express = require('express');
 const dotenv = require('dotenv');
 const mongoose = require('mongoose');
 const connectDB = require('./db'); // Import hàm kết nối CSDL từ file db.js
-
+const productRoutes = require('./routes/productRoutes')
 // 2. Cấu hình .env
 dotenv.config();
 
@@ -18,6 +18,7 @@ const app = express();
 // 1. IMPORT Router (Giả định file này tồn tại)
 const userRoutes = require('./routes/userRoutes');
 const authRoutes = require('./routes/authRoutes');
+const orderRoutes = require('./routes/orderRoutes');
 
 // 2. MIDDLEWARE: BẮT BUỘC phải có để đọc Body JSON từ Request (POST, PUT, PATCH).
 app.use(express.json()); 
@@ -25,6 +26,8 @@ app.use(express.json());
 // 3. ĐỊNH TUYẾN GỐC: Tất cả các route trong userRoutes sẽ bắt đầu bằng /api/v1/users
 app.use('/api/v1/auth', authRoutes); 
 app.use('/api/v1/users', userRoutes); 
+app.use('/api/v1/products', productRoutes);
+app.use('/api/v1/orders', orderRoutes);
 
 // --- ROUTE KIỂM TRA TRẠNG THÁI SERVER VÀ DB ---
 app.get('/api/v1/status', (req, res) => {
