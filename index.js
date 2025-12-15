@@ -28,6 +28,7 @@ app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/users', userRoutes); 
 app.use('/api/v1/products', productRoutes);
 app.use('/api/v1/orders', orderRoutes);
+app.use(errorHandler);
 
 // --- ROUTE KIỂM TRA TRẠNG THÁI SERVER VÀ DB ---
 app.get('/api/v1/status', (req, res) => {

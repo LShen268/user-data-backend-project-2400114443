@@ -2,13 +2,13 @@
 const express = require('express');
 const router = express.Router(); 
 const User = require('../models/User'); // Import Model User (Đảm bảo đường dẫn này là chính xác)
-
 // // 1. ENDPOINT: TẠO NGƯỜI DÙNG (CREATE)
 // // Phương thức: POST | Đường dẫn cuối cùng: /
 // Chuyển qua cho authroutes. 
 
- // Import middleware
+// Import middleware
 const { protect, authorize } = require('../middleware/authMiddleware');
+const { upload, uploadToCloudinary } = require('../utils/cloudinary');
 
 // ----------------------------------------------------
 // 2. ENDPOINT: LẤY DANH SÁCH USER (Chỉ Admin)
@@ -71,7 +71,7 @@ router.get('/me', protect, async (req, res) => {
 // 4. ENDPOINT: LẤY CHI TIẾT USER (Chỉ Admin)
 // Phương thức: GET | Đường dẫn: /api/v1/users/:id
 // ----------------------------------------------------
-router.get('/:id', protect, authorize('admin'), async (req, res) => {
+router.get('/:id', protect, authorize('admin'), async (req, res, next) => {
  try {
  const user = await User.findById(req.params.id);
  if (!user) {
@@ -79,7 +79,8 @@ router.get('/:id', protect, authorize('admin'), async (req, res) => {
  }
  res.status(200).json({ message: "Tìm thấy User", data: user });
  } catch (err) {
- res.status(500).json({ message: "Lỗi Server", error: err.message });
+ //res.status(500).json({ message: "Lỗi Server", error: err.message });
+ next(err);
  }
 });
 
@@ -144,6 +145,29 @@ router.delete('/:id', protect, authorize('admin'), async (req, res) => {
         res.status(200).json({ message: "Đã xóa User thành công" });
     }catch (err){
         res.status(500).json ({ error: err.message });
+    }
+});
+
+router.post('/upload-avatar', protect, upload.single('avatar'), async (req, res) => {
+    try {
+        if (!req.file) {
+            return res.status(400);
+            throw new Error('Chưa chọn file ảnh');
+        }
+    
+    const result = await uploadToCloudinary(req.file.buffer);
+
+    const user = await User.findById(req.user._id);
+    user.profile.avatarUrl = result.secure_url;
+
+    await user.save({ validateBeforeSave: false });
+
+    res.status(200).json({
+        message: 'Upload thành công',
+        avatarUrl: result.secure_url
+    });
+    } catch (err) {
+        next(err);
     }
 });
 // BẮT BUỘC: Export đối tượng router để index.js có thể sử dụng
