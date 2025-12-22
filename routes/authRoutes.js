@@ -87,7 +87,9 @@ router.post ('/login', async (req, res) => {
         res.status(500).json({ message: 'Lỗi Server', error: err.message});
     }
 
-    // 1. QUÊN MẬT KHẨU (Gửi Email)
+});
+
+// 1. QUÊN MẬT KHẨU (Gửi Email)
     router.post('/forgot-password', async (req, res, next) => {
     try {
     const user = await User.findOne({ email: req.body.email });
@@ -102,8 +104,7 @@ router.post ('/login', async (req, res) => {
     // Tạo URL reset (Frontend sẽ dùng link này)
     const resetUrl = 
     `${req.protocol}://${req.get('host')}/api/v1/auth/resetpassword/${resetToken}`;
-    const message = `Bạn vừa yêu cầu đổi mật khẩu. Hãy gửi request PUT 
-    đến link sau để đặt lại:\n\n${resetUrl}`;
+    const message = `Bạn vừa yêu cầu đổi mật khẩu. Hãy gửi request PUT đến link sau để đặt lại:\n\n${resetUrl}`;
     try {
     await sendEmail({
     email: user.email,
@@ -151,7 +152,5 @@ router.post ('/login', async (req, res) => {
     } catch (err) {
         next(err);
     }
-});
-});
-
+    });
 module.exports = router;
