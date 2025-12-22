@@ -99,11 +99,9 @@ router.post ('/login', async (req, res) => {
     }
     // Tạo token
     const resetToken = user.getResetPasswordToken();
-    await user.save({ validateBeforeSave: false }); // Lưu lại token vào 
-    DB
+    await user.save({ validateBeforeSave: false }); // Lưu lại token vào DB
     // Tạo URL reset (Frontend sẽ dùng link này)
-    const resetUrl = 
-    `${req.protocol}://${req.get('host')}/api/v1/auth/resetpassword/${resetToken}`;
+    const resetUrl = `${req.protocol}://${req.get('host')}/api/v1/auth/resetpassword/${resetToken}`;
     const message = `Bạn vừa yêu cầu đổi mật khẩu. Hãy gửi request PUT đến link sau để đặt lại:\n\n${resetUrl}`;
     try {
     await sendEmail({
@@ -127,9 +125,7 @@ router.post ('/login', async (req, res) => {
     router.put('/reset-password/:token', async (req, res, next) => {
     try {
     // Hash token từ URL để so sánh với token đã hash trong DB
-    const resetPasswordToken = crypto
-    .createHash('sha256')
-    .update(req.params.token) // Token lấy từ URL
+    const resetPasswordToken = crypto.createHash('sha256').update(req.params.token) // Token lấy từ URL
     .digest('hex');
     // Tìm user có token đó VÀ chưa hết hạn ($gt: greater than now)
     const user = await User.findOne({

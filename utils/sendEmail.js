@@ -20,3 +20,5 @@ const sendEmail = async (option) => {
 
     await transport.sendMail(message);
 };
+
+module.exports = sendEmail;
