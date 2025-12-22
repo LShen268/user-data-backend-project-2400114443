@@ -5,6 +5,7 @@ const dotenv = require('dotenv');
 const mongoose = require('mongoose');
 const connectDB = require('./db'); // Import hàm kết nối CSDL từ file db.js
 const productRoutes = require('./routes/productRoutes')
+const errorHandler = require('./middleware/errorMiddleware');
 // 2. Cấu hình .env
 dotenv.config();
 

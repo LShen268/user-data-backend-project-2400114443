@@ -1,10 +1,10 @@
-const cloundinary = require('cloudinary').v2;
+const cloudinary = require('cloudinary').v2;
 const multer = require('multer');
 
-cloundinary.config({
-    clound_name: proccess.env.CLOUDINARY_CLOUND_NAME,
-    api_key: proccess.env.CLOUDINARY_API_KEY,
-    api_secret: proccess.env.CLOUDINARY_API_SECRET
+cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET
 });
 
 const storage = multer.memoryStorage({});

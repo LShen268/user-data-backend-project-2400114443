@@ -148,24 +148,24 @@ router.delete('/:id', protect, authorize('admin'), async (req, res) => {
     }
 });
 
-router.post('/upload-avatar', protect, upload.single('avatar'), async (req, res) => {
+router.post('/upload-avatar', protect, upload.single('avatar'), async (req, res, next) => {
     try {
         if (!req.file) {
             return res.status(400);
             throw new Error('Chưa chọn file ảnh');
         }
     
-    const result = await uploadToCloudinary(req.file.buffer);
+        const result = await uploadToCloudinary(req.file.buffer);
 
-    const user = await User.findById(req.user._id);
-    user.profile.avatarUrl = result.secure_url;
+        const user = await User.findById(req.user._id);
+        user.profile.avatarUrl = result.secure_url;
 
-    await user.save({ validateBeforeSave: false });
+        await user.save({ validateBeforeSave: false });
 
-    res.status(200).json({
-        message: 'Upload thành công',
-        avatarUrl: result.secure_url
-    });
+        res.status(200).json({
+            message: 'Upload thành công',
+            avatarUrl: result.secure_url
+        });
     } catch (err) {
         next(err);
     }
